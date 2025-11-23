@@ -42,7 +42,7 @@
 
 #define TFTLCD_DIR	0	//0������  1������  Ĭ������
 
-#define	LCD_LED PBout(0) //LCD����  PB0
+// #define	LCD_LED PBout(0) //LCD����  PB0
 
 //TFTLCD��ַ�ṹ��
 typedef struct
