@@ -1508,13 +1508,13 @@ void TFTLCD_Init(void)
 
 #ifdef TFTLCD_HX8357DN
 	LCD_WriteCmd(0x11);
-	for(i=500; i>0; i--);
-	
+  HAL_Delay(120);
+
 	LCD_WriteCmd(0xB9);
     LCD_WriteData(0xFF);
 	LCD_WriteData(0x83);
 	LCD_WriteData(0x57);
-    for(i=500; i>0; i--);
+  HAL_Delay(10);
 
 	LCD_WriteCmd(0xB1);
     LCD_WriteData(0x00);
@@ -1524,7 +1524,7 @@ void TFTLCD_Init(void)
 	LCD_WriteData(0xC3);
 	LCD_WriteData(0x44);
     LCD_WriteData(0x70);
-   	for(i=500; i>0; i--);
+  HAL_Delay(10);
 
     LCD_WriteCmd(0xB4);
     LCD_WriteData(0x22);
@@ -1534,7 +1534,7 @@ void TFTLCD_Init(void)
 	LCD_WriteData(0x2A);
 	LCD_WriteData(0x20);
 	LCD_WriteData(0x91);
-  	for(i=500; i>0; i--);
+  HAL_Delay(10);
 
     LCD_WriteCmd(0x36);
     LCD_WriteData(0x4C);
@@ -1549,8 +1549,8 @@ void TFTLCD_Init(void)
     LCD_WriteData(0x00);
 	LCD_WriteData(0x08);
 	LCD_WriteData(0x04);
-    for(i=500; i>0; i--);
-    for(i=500; i>0; i--);
+  HAL_Delay(10);
+  HAL_Delay(10);
 
     LCD_WriteCmd(0xE0);
     LCD_WriteData(0x0B); 
