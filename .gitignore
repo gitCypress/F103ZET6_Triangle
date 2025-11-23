@@ -1,0 +1,70 @@
+# CMake build directories
+build/
+cmake-build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+!cmake/
+
+# Compiled object files
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.su
+*.d
+
+# Linker output
+*.ilk
+*.exp
+
+# Debug files
+*.dSYM/
+*.dwarf
+
+# IDE specific files
+.idea/
+.vscode/
+*.code-workspace
+.settings/
+.project
+.cproject
+*.sublime-*
+
+# STM32CubeIDE
+.metadata/
+Debug/
+Release/
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.tmp
+
+# Logs
+*.log
+
+# Generated documentation
+html/
+latex/
+
+# JLink files
+JLink*.txt
+
+# OpenOCD
+openocd.cfg
+
+# Backup files
+*.bak
+*.old
+*.orig
