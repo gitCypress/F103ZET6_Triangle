@@ -23,7 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "tftlcd.h"  // 引入我们修改好的 LCD 头文件
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -89,6 +89,24 @@ int main(void)
   MX_GPIO_Init();
   MX_FSMC_Init();
   /* USER CODE BEGIN 2 */
+
+  // 1. 初始化 LCD
+  TFTLCD_Init();
+
+  // 2. 清屏 (刷成白色背景)
+  LCD_Clear(WHITE);
+
+  // 3. 设置显示颜色 (可选，根据 tftlcd.c 定义，FRONT_COLOR 是字体色)
+  FRONT_COLOR = RED;    // 字体设为红色
+  BACK_COLOR  = WHITE;  // 背景设为白色
+
+  // 4. 打印 "Hello World"
+  // 参数说明：x坐标, y坐标, 限制宽度, 限制高度, 字体大小(12/16/24), 字符串内容
+  LCD_ShowString(10, 10, 200, 24, 24, (uint8_t*)"Hello World!");
+
+  // 5. 再打印一行小一点的字测试
+  FRONT_COLOR = BLUE;
+  LCD_ShowString(10, 40, 200, 16, 16, (uint8_t*)"STM32 HAL Library");
 
   /* USER CODE END 2 */
 
