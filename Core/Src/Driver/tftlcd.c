@@ -1,23 +1,20 @@
 #include "tftlcd.h"
 #include "stdlib.h"
-#include "font.h" 
-#include "usart.h"	 
-#include "SysTick.h"	   
+#include "font.h"
 
-
-//LCDµÄ»­±ÊÑÕÉ«ºÍ±³¾°É«	   
-u16 FRONT_COLOR=BLACK;	//»­±ÊÑÕÉ«
-u16 BACK_COLOR=WHITE;  //±³¾°É« 
+//LCDï¿½Ä»ï¿½ï¿½ï¿½ï¿½ï¿½É«ï¿½Í±ï¿½ï¿½ï¿½É«	   
+u16 FRONT_COLOR=BLACK;	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
+u16 BACK_COLOR=WHITE;  //ï¿½ï¿½ï¿½ï¿½É« 
 
 _tftlcd_data tftlcd_data; 
   
 
-//Ð´¼Ä´æÆ÷º¯Êý
-//cmd:¼Ä´æÆ÷Öµ
+//Ð´ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//cmd:ï¿½Ä´ï¿½ï¿½ï¿½Öµ
 void LCD_WriteCmd(u16 cmd)
 {
 #ifdef TFTLCD_HX8357D	
-	TFTLCD->LCD_CMD=cmd;//Ð´ÈëÒªÐ´µÄ¼Ä´æÆ÷ÐòºÅ
+	TFTLCD->LCD_CMD=cmd;//Ð´ï¿½ï¿½ÒªÐ´ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 	
 #ifdef TFTLCD_HX8357DN	
@@ -25,7 +22,7 @@ void LCD_WriteCmd(u16 cmd)
 #endif
 
 #ifdef TFTLCD_R61509V	
-	TFTLCD->LCD_CMD=cmd;//Ð´ÈëÒªÐ´µÄ¼Ä´æÆ÷ÐòºÅ
+	TFTLCD->LCD_CMD=cmd;//Ð´ï¿½ï¿½ÒªÐ´ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 	
 #ifdef TFTLCD_R61509VN	
@@ -34,7 +31,7 @@ void LCD_WriteCmd(u16 cmd)
 #endif
 
 #ifdef TFTLCD_R61509V3	
-	TFTLCD->LCD_CMD=cmd;//Ð´ÈëÒªÐ´µÄ¼Ä´æÆ÷ÐòºÅ
+	TFTLCD->LCD_CMD=cmd;//Ð´ï¿½ï¿½ÒªÐ´ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 	
 #ifdef TFTLCD_HX8352C
@@ -92,12 +89,12 @@ void LCD_WriteCmd(u16 cmd)
 	
 }
 
-//Ð´Êý¾Ý
-//data:ÒªÐ´ÈëµÄÖµ
+//Ð´ï¿½ï¿½ï¿½ï¿½
+//data:ÒªÐ´ï¿½ï¿½ï¿½Öµ
 void LCD_WriteData(u16 data)
 {
 #ifdef TFTLCD_HX8357D	
-	TFTLCD->LCD_DATA=data;//Ð´ÈëÒªÐ´µÄ¼Ä´æÆ÷ÐòºÅ
+	TFTLCD->LCD_DATA=data;//Ð´ï¿½ï¿½ÒªÐ´ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 
 #ifdef TFTLCD_HX8357DN	
@@ -105,7 +102,7 @@ void LCD_WriteData(u16 data)
 #endif
 	
 #ifdef TFTLCD_R61509V	
-	TFTLCD->LCD_DATA=data;//Ð´ÈëÒªÐ´µÄ¼Ä´æÆ÷ÐòºÅ
+	TFTLCD->LCD_DATA=data;//Ð´ï¿½ï¿½ÒªÐ´ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 	
 #ifdef TFTLCD_R61509VN	
@@ -114,7 +111,7 @@ void LCD_WriteData(u16 data)
 #endif
 
 #ifdef TFTLCD_R61509V3	
-	TFTLCD->LCD_DATA=data;//Ð´ÈëÒªÐ´µÄ¼Ä´æÆ÷ÐòºÅ
+	TFTLCD->LCD_DATA=data;//Ð´ï¿½ï¿½ÒªÐ´ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 	
 #ifdef TFTLCD_HX8352C
@@ -272,8 +269,8 @@ void LCD_WriteData_Color(u16 color)
 #endif
 }
 
-//¶ÁÊý¾Ý
-//·µ»ØÖµ:¶Áµ½µÄÖµ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½Öµ:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ
 u16 LCD_ReadData(void)
 {
 #ifdef TFTLCD_HX8357D
@@ -375,22 +372,22 @@ u16 LCD_ReadData(void)
 }
 
 
-//ÉèÖÃLCDÏÔÊ¾·½Ïò
-//dir:0,ÊúÆÁ£»1,ºáÆÁ
+//ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
+//dir:0,ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1,ï¿½ï¿½ï¿½ï¿½
 void LCD_Display_Dir(u8 dir)
 {
-	tftlcd_data.dir=dir;         //ºáÆÁ/ÊúÆÁ
-	if(dir==0)  //Ä¬ÈÏÊúÆÁ·½Ïò
+	tftlcd_data.dir=dir;         //ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½
+	if(dir==0)  //Ä¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	{		
 #ifdef TFTLCD_HX8357D		
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x4c);
 		tftlcd_data.height=480;
 		tftlcd_data.width=320;
 #endif
 
 #ifdef TFTLCD_HX8357DN		
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x4c);
 		tftlcd_data.height=480;
 		tftlcd_data.width=320;
@@ -424,21 +421,21 @@ void LCD_Display_Dir(u8 dir)
 #endif
 
 #ifdef TFTLCD_HX8352C
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x03);  //03:U-D,L-R; 06:D-U,R-L;
 		tftlcd_data.height=400;
 		tftlcd_data.width=240;			
 #endif
 
 #ifdef TFTLCD_ILI9341
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x08);  
 		tftlcd_data.height=320;
 		tftlcd_data.width=240;			
 #endif
 
 #ifdef TFTLCD_ILI9327
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x48);  
 		tftlcd_data.height=400;
 		tftlcd_data.width=240;			
@@ -447,14 +444,14 @@ void LCD_Display_Dir(u8 dir)
 #ifdef TFTLCD_ILI9325
 		LCD_WriteCmd(0x0001);   
 		LCD_WriteData(0x0100);
-		LCD_WriteCmd(0x0003);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x0003);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x1030);  
 		tftlcd_data.height=320;
 		tftlcd_data.width=240;			
 #endif
 
 #ifdef TFTLCD_ILI9486
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x00);  
 		tftlcd_data.height=480;
 		tftlcd_data.width=320;			
@@ -470,7 +467,7 @@ void LCD_Display_Dir(u8 dir)
 #endif
 
 #ifdef TFTLCD_SSD1963
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x21);  
 		tftlcd_data.height=800;
 		tftlcd_data.width=480;			
@@ -484,7 +481,7 @@ void LCD_Display_Dir(u8 dir)
 #endif	
 
 #ifdef TFTLCD_ILI9481
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x00);  
 		tftlcd_data.height=480;
 		tftlcd_data.width=320;			
@@ -500,7 +497,7 @@ void LCD_Display_Dir(u8 dir)
 #endif
 
 #ifdef TFTLCD_SSD1963N
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x22);  
 		tftlcd_data.height=480;
 		tftlcd_data.width=272;			
@@ -562,21 +559,21 @@ void LCD_Display_Dir(u8 dir)
 #endif
 		
 #ifdef TFTLCD_HX8352C
-		LCD_WriteCmd(0x16);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
-		LCD_WriteData(0x60);  //60£ººáÆÁ  
+		LCD_WriteCmd(0x16);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
+		LCD_WriteData(0x60);  //60ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  
 		tftlcd_data.height=240;
 		tftlcd_data.width=400;			
 #endif
 
 #ifdef TFTLCD_ILI9341
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x68);  
 		tftlcd_data.height=240;
 		tftlcd_data.width=320;			
 #endif
 
 #ifdef TFTLCD_ILI9327
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x28);  
 		tftlcd_data.height=240;
 		tftlcd_data.width=400;			
@@ -585,14 +582,14 @@ void LCD_Display_Dir(u8 dir)
 #ifdef TFTLCD_ILI9325
 		LCD_WriteCmd(0x0001);   
 		LCD_WriteData(0x0000);
-		LCD_WriteCmd(0x0003);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x0003);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x1038);  
 		tftlcd_data.height=240;
 		tftlcd_data.width=320;			
 #endif
 
 #ifdef TFTLCD_ILI9486
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x60);  
 		tftlcd_data.height=320;
 		tftlcd_data.width=480;			
@@ -608,7 +605,7 @@ void LCD_Display_Dir(u8 dir)
 #endif
 
 #ifdef TFTLCD_SSD1963
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x00);  
 		tftlcd_data.height=480;
 		tftlcd_data.width=800;			
@@ -622,7 +619,7 @@ void LCD_Display_Dir(u8 dir)
 #endif
 
 #ifdef TFTLCD_ILI9481
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x60);  
 		tftlcd_data.height=320;
 		tftlcd_data.width=480;			
@@ -638,7 +635,7 @@ void LCD_Display_Dir(u8 dir)
 #endif
 
 #ifdef TFTLCD_SSD1963N
-		LCD_WriteCmd(0x36);   //ÉèÖÃ²ÊÆÁÏÔÊ¾·½ÏòµÄ¼Ä´æÆ÷
+		LCD_WriteCmd(0x36);   //ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä¼Ä´ï¿½ï¿½ï¿½
 		LCD_WriteData(0x00);  
 		tftlcd_data.height=272;
 		tftlcd_data.width=480;			
@@ -662,10 +659,10 @@ void LCD_Display_Dir(u8 dir)
 	}	
 }
 
-//ÉèÖÃ´°¿Ú,²¢×Ô¶¯ÉèÖÃ»­µã×ø±êµ½´°¿Ú×óÉÏ½Ç(sx,sy).
-//sx,sy:´°¿ÚÆðÊ¼×ø±ê(×óÉÏ½Ç)
-//width,height:´°¿Ú¿í¶ÈºÍ¸ß¶È,±ØÐë´óÓÚ0!!
-//´°Ìå´óÐ¡:width*height. 
+//ï¿½ï¿½ï¿½Ã´ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½êµ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï½ï¿½(sx,sy).
+//sx,sy:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½Ï½ï¿½)
+//width,height:ï¿½ï¿½ï¿½Ú¿ï¿½ÈºÍ¸ß¶ï¿½,ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0!!
+//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡:width*height. 
 void LCD_Set_Window(u16 sx,u16 sy,u16 width,u16 height)
 {    
 #ifdef TFTLCD_HX8357D	
@@ -1108,22 +1105,22 @@ void LCD_Set_Window(u16 sx,u16 sy,u16 width,u16 height)
 #endif
 }
 
-//¶ÁÈ¡¸öÄ³µãµÄÑÕÉ«Öµ	 
-//x,y:×ø±ê
-//·µ»ØÖµ:´ËµãµÄÑÕÉ«
+//ï¿½ï¿½È¡ï¿½ï¿½Ä³ï¿½ï¿½ï¿½ï¿½ï¿½É«Öµ	 
+//x,y:ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½Öµ:ï¿½Ëµï¿½ï¿½ï¿½ï¿½É«
 u16 LCD_ReadPoint(u16 x,u16 y)
 {
  	u16 r=0,g=0,b=0;
 	u16 r1,r2,r3;
 	u32 value;
 
-	if(x>=tftlcd_data.width||y>=tftlcd_data.height)return 0;	//³¬¹ýÁË·¶Î§,Ö±½Ó·µ»Ø		     
+	if(x>=tftlcd_data.width||y>=tftlcd_data.height)return 0;	//ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½Î§,Ö±ï¿½Ó·ï¿½ï¿½ï¿½		     
 	LCD_Set_Window(x, y, x, y);
 	
 #ifdef TFTLCD_HX8357D	
 	LCD_WriteCmd(0X2E);     		 				    
  	r=LCD_ReadData();								//dummy Read	   
- 	r=LCD_ReadData();  		  						//Êµ¼Ê×ø±êÑÕÉ«
+ 	r=LCD_ReadData();  		  						//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 #endif
 	
 #ifdef TFTLCD_HX8357DN
@@ -1180,7 +1177,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9341	
 	LCD_WriteCmd(0X2e);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«	
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«	
 	//printf("r=%X\r\n",r);
 	g=LCD_ReadData();
 	b=LCD_ReadData(); 
@@ -1192,7 +1189,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9327	
 	LCD_WriteCmd(0X2e);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«	
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«	
 	r=(r<<8)|(r>>8);
 	return r;
 #endif
@@ -1200,7 +1197,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9325
 	LCD_WriteCmd(0x0022);
 	r=LCD_ReadData();//dummy Read     		 				    
-	r=LCD_ReadData();//Êµ¼Ê×ø±êÑÕÉ«
+	r=LCD_ReadData();//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 	r1=r&0xf800;
 	r2=r&0x07e0;
 	r3=r&0x001f;
@@ -1210,7 +1207,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9486	
 	LCD_WriteCmd(0X2e);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«	
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«	
 	//printf("r=%X\r\n",r);
 	b=LCD_ReadData();
 	g=LCD_ReadData(); 
@@ -1220,10 +1217,10 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #endif
 
 #ifdef TFTLCD_ST7793	
-	if(x>=tftlcd_data.width||y>=tftlcd_data.height)return 0;	//³¬¹ýÁË·¶Î§,Ö±½Ó·µ»Ø		     
+	if(x>=tftlcd_data.width||y>=tftlcd_data.height)return 0;	//ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½Î§,Ö±ï¿½Ó·ï¿½ï¿½ï¿½		     
 	LCD_Set_Window(x, y, x, y);
 	LCD_WriteCmd(0x0202);     		 				    
- 	r=LCD_ReadData();  		  						//Êµ¼Ê×ø±êÑÕÉ«
+ 	r=LCD_ReadData();  		  						//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 #endif
 
 #ifdef TFTLCD_SSD1963	
@@ -1234,10 +1231,10 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_NT35510	
 	LCD_WriteCmd(0X2E00);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 	
 	b=LCD_ReadData(); 
-	g=r&0XFF;		//¶ÔÓÚ9341/5310/5510,µÚÒ»´Î¶ÁÈ¡µÄÊÇRGµÄÖµ,RÔÚÇ°,GÔÚºó,¸÷Õ¼8Î»
+	g=r&0XFF;		//ï¿½ï¿½ï¿½ï¿½9341/5310/5510,ï¿½ï¿½Ò»ï¿½Î¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½RGï¿½ï¿½Öµ,Rï¿½ï¿½Ç°,Gï¿½Úºï¿½,ï¿½ï¿½Õ¼8Î»
 	g<<=8;
 	
 	return (((r>>11)<<11)|((g>>10)<<5)|(b>>11));
@@ -1246,7 +1243,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9481	
 	LCD_WriteCmd(0X2e);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«	
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«	
 	//printf("r=%X\r\n",r);
 	b=LCD_ReadData();
 	g=LCD_ReadData(); 
@@ -1270,7 +1267,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9488	
 	LCD_WriteCmd(0X2e);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«	
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«	
 	b=r>>8;
 	g=r<<8;
 	r=g+b;
@@ -1282,7 +1279,7 @@ u16 LCD_ReadPoint(u16 x,u16 y)
 #ifdef TFTLCD_ILI9806	
 	LCD_WriteCmd(0X2e);
 	r=LCD_ReadData();								//dummy Read     		 				    
-	r=LCD_ReadData();								//Êµ¼Ê×ø±êÑÕÉ«	
+	r=LCD_ReadData();								//Êµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«	
 	//printf("r=%X\r\n",r);
 	b=LCD_ReadData();
 	g=LCD_ReadData(); 
@@ -1297,32 +1294,32 @@ void TFTLCD_GPIO_Init(void)
 {
 	GPIO_InitTypeDef  GPIO_InitStructure;
 	
-	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB|RCC_APB2Periph_GPIOD|RCC_APB2Periph_GPIOE|RCC_APB2Periph_GPIOG,ENABLE);//Ê¹ÄÜPORTD,E,GÊ±ÖÓ
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB|RCC_APB2Periph_GPIOD|RCC_APB2Periph_GPIOE|RCC_APB2Periph_GPIOG,ENABLE);//Ê¹ï¿½ï¿½PORTD,E,GÊ±ï¿½ï¿½
 	
- 	//PORTD¸´ÓÃÍÆÍìÊä³ö  
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0|GPIO_Pin_1|GPIO_Pin_4|GPIO_Pin_5|GPIO_Pin_8|GPIO_Pin_9|GPIO_Pin_10|GPIO_Pin_14|GPIO_Pin_15;				 //	//PORTD¸´ÓÃÍÆÍìÊä³ö  
- 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 		 //¸´ÓÃÍÆÍìÊä³ö   
+ 	//PORTDï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0|GPIO_Pin_1|GPIO_Pin_4|GPIO_Pin_5|GPIO_Pin_8|GPIO_Pin_9|GPIO_Pin_10|GPIO_Pin_14|GPIO_Pin_15;				 //	//PORTDï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  
+ 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 		 //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½   
  	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
  	GPIO_Init(GPIOD, &GPIO_InitStructure); 
   	 
-	//PORTE¸´ÓÃÍÆÍìÊä³ö  
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_7|GPIO_Pin_8|GPIO_Pin_9|GPIO_Pin_10|GPIO_Pin_11|GPIO_Pin_12|GPIO_Pin_13|GPIO_Pin_14|GPIO_Pin_15;				 //	//PORTD¸´ÓÃÍÆÍìÊä³ö  
- 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 		 //¸´ÓÃÍÆÍìÊä³ö   
+	//PORTEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_7|GPIO_Pin_8|GPIO_Pin_9|GPIO_Pin_10|GPIO_Pin_11|GPIO_Pin_12|GPIO_Pin_13|GPIO_Pin_14|GPIO_Pin_15;				 //	//PORTDï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  
+ 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 		 //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½   
  	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
  	GPIO_Init(GPIOE, &GPIO_InitStructure);    	    	 											 
 
-   	//	//PORTG12¸´ÓÃÍÆÍìÊä³ö A10	
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0|GPIO_Pin_12;	 //	//PORTG¸´ÓÃÍÆÍìÊä³ö  
- 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 		 //¸´ÓÃÍÆÍìÊä³ö   
+   	//	//PORTG12ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ A10	
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0|GPIO_Pin_12;	 //	//PORTGï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  
+ 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP; 		 //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½   
  	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
  	GPIO_Init(GPIOG, &GPIO_InitStructure);  
 	
-	//±³¹â¿ØÖÆ¹Ü½Å³õÊ¼»¯
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0;				 //PB0 ÍÆÍìÊä³ö ±³¹â
- 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP; 		 //ÍÆÍìÊä³ö
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¹Ü½Å³ï¿½Ê¼ï¿½ï¿½
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0;				 //PB0 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+ 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP; 		 //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
  	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
  	GPIO_Init(GPIOB, &GPIO_InitStructure);
-	LCD_LED=1;				//µãÁÁ±³¹â
+	LCD_LED=1;				//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	
 }
 
@@ -1332,58 +1329,58 @@ void TFTLCD_FSMC_Init(void)
   	FSMC_NORSRAMTimingInitTypeDef  FSMC_ReadTimingInitStructure; 
 	FSMC_NORSRAMTimingInitTypeDef  FSMC_WriteTimingInitStructure;
 	
-  	RCC_AHBPeriphClockCmd(RCC_AHBPeriph_FSMC,ENABLE);	//Ê¹ÄÜFSMCÊ±ÖÓ
+  	RCC_AHBPeriphClockCmd(RCC_AHBPeriph_FSMC,ENABLE);	//Ê¹ï¿½ï¿½FSMCÊ±ï¿½ï¿½
 	
-	FSMC_ReadTimingInitStructure.FSMC_AddressSetupTime = 0x01;	 //µØÖ·½¨Á¢Ê±¼ä£¨ADDSET£©Îª2¸öHCLK 1/36M=27ns
-  	FSMC_ReadTimingInitStructure.FSMC_AddressHoldTime = 0x00;	 //µØÖ·±£³ÖÊ±¼ä£¨ADDHLD£©Ä£Ê½AÎ´ÓÃµ½	
-  	FSMC_ReadTimingInitStructure.FSMC_DataSetupTime = 0x0f;		 // Êý¾Ý±£´æÊ±¼äÎª16¸öHCLK,ÒòÎªÒº¾§Çý¶¯ICµÄ¶ÁÊý¾ÝµÄÊ±ºò£¬ËÙ¶È²»ÄÜÌ«¿ì£¬ÓÈÆä¶Ô1289Õâ¸öIC¡£
+	FSMC_ReadTimingInitStructure.FSMC_AddressSetupTime = 0x01;	 //ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ä£¨ADDSETï¿½ï¿½Îª2ï¿½ï¿½HCLK 1/36M=27ns
+  	FSMC_ReadTimingInitStructure.FSMC_AddressHoldTime = 0x00;	 //ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ä£¨ADDHLDï¿½ï¿½Ä£Ê½AÎ´ï¿½Ãµï¿½	
+  	FSMC_ReadTimingInitStructure.FSMC_DataSetupTime = 0x0f;		 // ï¿½ï¿½ï¿½Ý±ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Îª16ï¿½ï¿½HCLK,ï¿½ï¿½ÎªÒºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ICï¿½Ä¶ï¿½ï¿½ï¿½ï¿½Ýµï¿½Ê±ï¿½ï¿½ï¿½Ù¶È²ï¿½ï¿½ï¿½Ì«ï¿½ì£¬ï¿½ï¿½ï¿½ï¿½ï¿½1289ï¿½ï¿½ï¿½ICï¿½ï¿½
   	FSMC_ReadTimingInitStructure.FSMC_BusTurnAroundDuration = 0x00;
   	FSMC_ReadTimingInitStructure.FSMC_CLKDivision = 0x00;
   	FSMC_ReadTimingInitStructure.FSMC_DataLatency = 0x00;
   	FSMC_ReadTimingInitStructure.FSMC_AccessMode = FSMC_AccessMode_A;	 //Ä£Ê½A 
 
-	FSMC_WriteTimingInitStructure.FSMC_AddressSetupTime = 0x15;	 //µØÖ·½¨Á¢Ê±¼ä£¨ADDSET£©Îª16¸öHCLK  
-  	FSMC_WriteTimingInitStructure.FSMC_AddressHoldTime = 0x15;	 //µØÖ·±£³ÖÊ±¼ä		
-  	FSMC_WriteTimingInitStructure.FSMC_DataSetupTime = 0x05;		 //Êý¾Ý±£´æÊ±¼äÎª6¸öHCLK	
+	FSMC_WriteTimingInitStructure.FSMC_AddressSetupTime = 0x15;	 //ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ä£¨ADDSETï¿½ï¿½Îª16ï¿½ï¿½HCLK  
+  	FSMC_WriteTimingInitStructure.FSMC_AddressHoldTime = 0x15;	 //ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½		
+  	FSMC_WriteTimingInitStructure.FSMC_DataSetupTime = 0x05;		 //ï¿½ï¿½ï¿½Ý±ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Îª6ï¿½ï¿½HCLK	
   	FSMC_WriteTimingInitStructure.FSMC_BusTurnAroundDuration = 0x00;
   	FSMC_WriteTimingInitStructure.FSMC_CLKDivision = 0x00;
   	FSMC_WriteTimingInitStructure.FSMC_DataLatency = 0x00;
   	FSMC_WriteTimingInitStructure.FSMC_AccessMode = FSMC_AccessMode_A;	 //Ä£Ê½A  
 
  
-  	FSMC_NORSRAMInitStructure.FSMC_Bank = FSMC_Bank1_NORSRAM4;//  ÕâÀïÎÒÃÇÊ¹ÓÃNE4 £¬Ò²¾Í¶ÔÓ¦BTCR[6],[7]¡£
-  	FSMC_NORSRAMInitStructure.FSMC_DataAddressMux = FSMC_DataAddressMux_Disable; // ²»¸´ÓÃÊý¾ÝµØÖ·
+  	FSMC_NORSRAMInitStructure.FSMC_Bank = FSMC_Bank1_NORSRAM4;//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½NE4 ï¿½ï¿½Ò²ï¿½Í¶ï¿½Ó¦BTCR[6],[7]ï¿½ï¿½
+  	FSMC_NORSRAMInitStructure.FSMC_DataAddressMux = FSMC_DataAddressMux_Disable; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ýµï¿½Ö·
   	FSMC_NORSRAMInitStructure.FSMC_MemoryType =FSMC_MemoryType_SRAM;// FSMC_MemoryType_SRAM;  //SRAM   
-  	FSMC_NORSRAMInitStructure.FSMC_MemoryDataWidth = FSMC_MemoryDataWidth_16b;//´æ´¢Æ÷Êý¾Ý¿í¶ÈÎª16bit   
+  	FSMC_NORSRAMInitStructure.FSMC_MemoryDataWidth = FSMC_MemoryDataWidth_16b;//ï¿½æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½Îª16bit   
   	FSMC_NORSRAMInitStructure.FSMC_BurstAccessMode =FSMC_BurstAccessMode_Disable;// FSMC_BurstAccessMode_Disable; 
   	FSMC_NORSRAMInitStructure.FSMC_WaitSignalPolarity = FSMC_WaitSignalPolarity_Low;
 	FSMC_NORSRAMInitStructure.FSMC_AsynchronousWait=FSMC_AsynchronousWait_Disable; 
   	FSMC_NORSRAMInitStructure.FSMC_WrapMode = FSMC_WrapMode_Disable;   
   	FSMC_NORSRAMInitStructure.FSMC_WaitSignalActive = FSMC_WaitSignalActive_BeforeWaitState;  
-  	FSMC_NORSRAMInitStructure.FSMC_WriteOperation = FSMC_WriteOperation_Enable;	//  ´æ´¢Æ÷Ð´Ê¹ÄÜ
+  	FSMC_NORSRAMInitStructure.FSMC_WriteOperation = FSMC_WriteOperation_Enable;	//  ï¿½æ´¢ï¿½ï¿½Ð´Ê¹ï¿½ï¿½
   	FSMC_NORSRAMInitStructure.FSMC_WaitSignal = FSMC_WaitSignal_Disable;   
-  	FSMC_NORSRAMInitStructure.FSMC_ExtendedMode = FSMC_ExtendedMode_Enable; // ¶ÁÐ´Ê¹ÓÃ²»Í¬µÄÊ±Ðò
+  	FSMC_NORSRAMInitStructure.FSMC_ExtendedMode = FSMC_ExtendedMode_Enable; // ï¿½ï¿½Ð´Ê¹ï¿½Ã²ï¿½Í¬ï¿½ï¿½Ê±ï¿½ï¿½
   	FSMC_NORSRAMInitStructure.FSMC_WriteBurst = FSMC_WriteBurst_Disable; 
-  	FSMC_NORSRAMInitStructure.FSMC_ReadWriteTimingStruct = &FSMC_ReadTimingInitStructure; //¶ÁÐ´Ê±Ðò
-  	FSMC_NORSRAMInitStructure.FSMC_WriteTimingStruct = &FSMC_WriteTimingInitStructure;  //Ð´Ê±Ðò
+  	FSMC_NORSRAMInitStructure.FSMC_ReadWriteTimingStruct = &FSMC_ReadTimingInitStructure; //ï¿½ï¿½Ð´Ê±ï¿½ï¿½
+  	FSMC_NORSRAMInitStructure.FSMC_WriteTimingStruct = &FSMC_WriteTimingInitStructure;  //Ð´Ê±ï¿½ï¿½
 
-  	FSMC_NORSRAMInit(&FSMC_NORSRAMInitStructure);  //³õÊ¼»¯FSMCÅäÖÃ
+  	FSMC_NORSRAMInit(&FSMC_NORSRAMInitStructure);  //ï¿½ï¿½Ê¼ï¿½ï¿½FSMCï¿½ï¿½ï¿½ï¿½
 
- 	FSMC_NORSRAMCmd(FSMC_Bank1_NORSRAM4, ENABLE);  // Ê¹ÄÜBANK1 
+ 	FSMC_NORSRAMCmd(FSMC_Bank1_NORSRAM4, ENABLE);  // Ê¹ï¿½ï¿½BANK1 
 	
 }
 	 
-//SSD1963 ±³¹âÉèÖÃ
-//pwm:±³¹âµÈ¼¶,0~100.Ô½´óÔ½ÁÁ.
+//SSD1963 ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//pwm:ï¿½ï¿½ï¿½ï¿½È¼ï¿½,0~100.Ô½ï¿½ï¿½Ô½ï¿½ï¿½.
 void LCD_SSD_BackLightSet(u8 pwm)
 {	
-	LCD_WriteCmd(0xBE);	//ÅäÖÃPWMÊä³ö
-	LCD_WriteData(0x05);	//1ÉèÖÃPWMÆµÂÊ
-	LCD_WriteData(pwm*2.55);//2ÉèÖÃPWMÕ¼¿Õ±È
-	LCD_WriteData(0x01);	//3ÉèÖÃC
-	LCD_WriteData(0xFF);	//4ÉèÖÃD
-	LCD_WriteData(0x00);	//5ÉèÖÃE
-	LCD_WriteData(0x00);	//6ÉèÖÃF
+	LCD_WriteCmd(0xBE);	//ï¿½ï¿½ï¿½ï¿½PWMï¿½ï¿½ï¿½
+	LCD_WriteData(0x05);	//1ï¿½ï¿½ï¿½ï¿½PWMÆµï¿½ï¿½
+	LCD_WriteData(pwm*2.55);//2ï¿½ï¿½ï¿½ï¿½PWMÕ¼ï¿½Õ±ï¿½
+	LCD_WriteData(0x01);	//3ï¿½ï¿½ï¿½ï¿½C
+	LCD_WriteData(0xFF);	//4ï¿½ï¿½ï¿½ï¿½D
+	LCD_WriteData(0x00);	//5ï¿½ï¿½ï¿½ï¿½E
+	LCD_WriteData(0x00);	//6ï¿½ï¿½ï¿½ï¿½F
 }
 
 void TFTLCD_Init(void)
@@ -1466,19 +1463,19 @@ void TFTLCD_Init(void)
 #ifdef TFTLCD_SSD1963
 	LCD_WriteCmd(0XA1);
 	tftlcd_data.id=LCD_ReadData();
-	tftlcd_data.id=LCD_ReadData();	//¶Á»Ø0X57
+	tftlcd_data.id=LCD_ReadData();	//ï¿½ï¿½ï¿½ï¿½0X57
 	tftlcd_data.id<<=8;	 
-	tftlcd_data.id|=LCD_ReadData();	//¶Á»Ø0X61			
+	tftlcd_data.id|=LCD_ReadData();	//ï¿½ï¿½ï¿½ï¿½0X61			
 #endif
 	
 #ifdef TFTLCD_NT35510	
 	LCD_WriteCmd(0XDA00);	
-	tftlcd_data.id=LCD_ReadData();		//¶Á»Ø0X00	 
+	tftlcd_data.id=LCD_ReadData();		//ï¿½ï¿½ï¿½ï¿½0X00	 
 	LCD_WriteCmd(0XDB00);	
-	tftlcd_data.id=LCD_ReadData();		//¶Á»Ø0X80
+	tftlcd_data.id=LCD_ReadData();		//ï¿½ï¿½ï¿½ï¿½0X80
 	tftlcd_data.id<<=8;	
 	LCD_WriteCmd(0XDC00);	
-	tftlcd_data.id|=LCD_ReadData();		//¶Á»Ø0X00
+	tftlcd_data.id|=LCD_ReadData();		//ï¿½ï¿½ï¿½ï¿½0X00
 #endif
 
 #ifdef TFTLCD_ILI9481
@@ -1514,7 +1511,7 @@ void TFTLCD_Init(void)
 	tftlcd_data.id|=TFTLCD->LCD_DATA;  
 #endif
 	
- 	printf(" LCD ID:%x\r\n",tftlcd_data.id); //´òÓ¡LCD ID
+ 	printf(" LCD ID:%x\r\n",tftlcd_data.id); //ï¿½ï¿½Ó¡LCD ID
 	
 #ifdef TFTLCD_HX8357D	
 	LCD_WriteCmd(0xE9); 
@@ -1528,7 +1525,7 @@ void TFTLCD_Init(void)
 	
 	LCD_WriteCmd(0xD1); 
 	LCD_WriteData(0x00); 
-	LCD_WriteData(0x65); //µ÷ÊÔ´ËÖµ¸ÄÉÆË®ÎÆ
+	LCD_WriteData(0x65); //ï¿½ï¿½ï¿½Ô´ï¿½Öµï¿½ï¿½ï¿½ï¿½Ë®ï¿½ï¿½
 	LCD_WriteData(0x1F); 
 	
 	LCD_WriteCmd(0xD0); 
@@ -1674,7 +1671,7 @@ void TFTLCD_Init(void)
     LCD_WriteData(0x00); 
     LCD_WriteData(0x01); 
 
-//    LCD_WriteCmd(0x21);//ÑÕÉ«·´ÏÔ
+//    LCD_WriteCmd(0x21);//ï¿½ï¿½É«ï¿½ï¿½ï¿½ï¿½
  	LCD_WriteCmd(0x3a);
  	LCD_WriteData(0x05);
 
@@ -1890,7 +1887,7 @@ void TFTLCD_Init(void)
 	//Power Voltage Setting
 	LCD_WriteCmdData(0x1A,0x02); //BT  0x02
 	LCD_WriteCmdData(0x1B,0x88); //VRH  0x88
-	LCD_WriteCmdData(0x1C,0x06); //AP[0:2]  //×Ô¼ºÌí¼Ó
+	LCD_WriteCmdData(0x1C,0x06); //AP[0:2]  //ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½
 	
 	//****VCOM offset**///
 	LCD_WriteCmdData(0x23,0x00); //SEL_VCM   00
@@ -1948,13 +1945,13 @@ void TFTLCD_Init(void)
 	 //Start GRAM write
 	//##################################################################
 	// Power Off Setting
-	LCD_WriteCmdData(0x28,0x38); //GON=¡¯1¡¯ DTE=¡¯1¡¯ D[1:0]=¡¯10¡¯
+	LCD_WriteCmdData(0x28,0x38); //GON=ï¿½ï¿½1ï¿½ï¿½ DTE=ï¿½ï¿½1ï¿½ï¿½ D[1:0]=ï¿½ï¿½10ï¿½ï¿½
 	delay_ms(40);
 	LCD_WriteCmdData(0x1F,0x89); // GAS=1, VOMG=0, PON=0, DK=1, XDK=0, DVDH_TRI=0, STB=1
 	delay_ms(40);
-	LCD_WriteCmdData(0x28,0x20); //GON=¡¯1¡¯ DTE=¡¯0¡¯ D[1:0]=¡¯00¡¯
+	LCD_WriteCmdData(0x28,0x20); //GON=ï¿½ï¿½1ï¿½ï¿½ DTE=ï¿½ï¿½0ï¿½ï¿½ D[1:0]=ï¿½ï¿½00ï¿½ï¿½
 	delay_ms(40);
-	LCD_WriteCmdData(0x19,0x00); //OSC_EN=¡¯0¡¯
+	LCD_WriteCmdData(0x19,0x00); //OSC_EN=ï¿½ï¿½0ï¿½ï¿½
 	delay_ms(40);
 	//M51_WR_REG(U05_LCD_POWER_ON, 0x00); //VCI & IOVCC OFF
 	//##################################################################
@@ -1978,23 +1975,23 @@ void TFTLCD_Init(void)
 	//##################################################################
 	// ENTER Partial + IDLE mode Setting 32line
 	LCD_WriteCmdData(0x18,0x07); //Frame Rate 60Hz
-	LCD_WriteCmdData(0x01,0x05); // PTL='1' IDLE=¡¯1¡¯, Enter Partial + IDLE mode
+	LCD_WriteCmdData(0x01,0x05); // PTL='1' IDLE=ï¿½ï¿½1ï¿½ï¿½, Enter Partial + IDLE mode
 	LCD_WriteCmdData(0x0A,0x00); //PSL[15:8]=0x00
 	LCD_WriteCmdData(0x0B,0x20); //PSL[7:0]=0x20
 	LCD_WriteCmdData(0x0C,0x00); //PEL[15:8]=0x00
 	LCD_WriteCmdData(0x0D,0x3F); //PEL[7:0]=0x3F
 	// EXIT Partial + IDLE mode Setting
 	LCD_WriteCmdData(0x18,0x04); //Frame rate 72Hz
-	LCD_WriteCmdData(0x01,0x00); // PTL='0' IDLE=¡¯0¡¯, EXIT Partial + IDLE mode
+	LCD_WriteCmdData(0x01,0x00); // PTL='0' IDLE=ï¿½ï¿½0ï¿½ï¿½, EXIT Partial + IDLE mode
 	//##################################################################
 	// Enter Sleep mode Setting
-	LCD_WriteCmdData(0x28,0x38); //GON=¡¯1¡¯ DTE=¡¯1¡¯ D[1:0]=¡¯10¡¯
+	LCD_WriteCmdData(0x28,0x38); //GON=ï¿½ï¿½1ï¿½ï¿½ DTE=ï¿½ï¿½1ï¿½ï¿½ D[1:0]=ï¿½ï¿½10ï¿½ï¿½
 	delay_ms(40);
 	LCD_WriteCmdData(0x1F,0x89); // GAS=1, VOMG=0, PON=0, DK=1, XDK=0, DVDH_TRI=0, STB=1
 	delay_ms(40);
-	LCD_WriteCmdData(0x28,0x20); //GON=¡¯1¡¯ DTE=¡¯0¡¯ D[1:0]=¡¯00¡¯
+	LCD_WriteCmdData(0x28,0x20); //GON=ï¿½ï¿½1ï¿½ï¿½ DTE=ï¿½ï¿½0ï¿½ï¿½ D[1:0]=ï¿½ï¿½00ï¿½ï¿½
 	delay_ms(40);
-	LCD_WriteCmdData(0x19,0x00); //OSC_EN=¡¯0¡¯
+	LCD_WriteCmdData(0x19,0x00); //OSC_EN=ï¿½ï¿½0ï¿½ï¿½
 	delay_ms(5);
 	// Exit Sleep mode Setting
 	LCD_WriteCmdData(0x19,0x01); //OSC_EN='1', start Osc
@@ -2011,15 +2008,15 @@ void TFTLCD_Init(void)
 	LCD_WriteCmdData(0x28,0x3C); //GON=1, DTE=1, D=11
 	//##################################################################
 	// Enter Deep Sleep mode Setting
-	LCD_WriteCmdData(0x28,0x38); //GON=¡¯1¡¯ DTE=¡¯1¡¯ D[1:0]=¡¯10¡¯
+	LCD_WriteCmdData(0x28,0x38); //GON=ï¿½ï¿½1ï¿½ï¿½ DTE=ï¿½ï¿½1ï¿½ï¿½ D[1:0]=ï¿½ï¿½10ï¿½ï¿½
 	delay_ms(40);
 	LCD_WriteCmdData(0x1F,0x89); // GAS=1, VOMG=0, PON=0, DK=1, XDK=0, DVDH_TRI=0, STB=1
 	delay_ms(40);
-	LCD_WriteCmdData(0x28,0x20); //GON=¡¯1¡¯ DTE=¡¯0¡¯ D[1:0]=¡¯00¡¯
+	LCD_WriteCmdData(0x28,0x20); //GON=ï¿½ï¿½1ï¿½ï¿½ DTE=ï¿½ï¿½0ï¿½ï¿½ D[1:0]=ï¿½ï¿½00ï¿½ï¿½
 	delay_ms(40);
-	LCD_WriteCmdData(0x19,0x00); //OSC_EN=¡¯0¡¯
+	LCD_WriteCmdData(0x19,0x00); //OSC_EN=ï¿½ï¿½0ï¿½ï¿½
 	delay_ms(5);
-	LCD_WriteCmdData(0x01,0x80); //DP_STB=¡¯1¡¯
+	LCD_WriteCmdData(0x01,0x80); //DP_STB=ï¿½ï¿½1ï¿½ï¿½
 	// Exit Deep Sleep mode Setting
 	LCD_WriteCmdData(0x01,0x00); //DP_STB='0', out deep sleep
 	delay_ms(10);
@@ -2177,7 +2174,7 @@ void TFTLCD_Init(void)
 	
 	LCD_WriteCmd(0xD1); 
 	LCD_WriteData(0x00); 
-	LCD_WriteData(0x65); //µ÷ÊÔ´ËÖµ¸ÄÉÆË®ÎÆ
+	LCD_WriteData(0x65); //ï¿½ï¿½ï¿½Ô´ï¿½Öµï¿½ï¿½ï¿½ï¿½Ë®ï¿½ï¿½
 	LCD_WriteData(0x1F); 
 	
 	LCD_WriteCmd(0xD0); 
@@ -2317,15 +2314,15 @@ void TFTLCD_Init(void)
 
 #ifdef TFTLCD_ILI9486
 /*
-	LCD_WriteCmd (0xC0); //µçÔ´¿ØÖÆ1
+	LCD_WriteCmd (0xC0); //ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½1
     LCD_WriteData(0x13);
     LCD_WriteData(0x10);
 delay_ms(50);
-	LCD_WriteCmd (0xC1); //µçÔ´¿ØÖÆ2
+	LCD_WriteCmd (0xC1); //ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½2
     LCD_WriteData(0x43);
     LCD_WriteData(0x00);	   
 delay_ms(50);	
-	LCD_WriteCmd (0xC2); //µçÔ´¿ØÖÆ3
+	LCD_WriteCmd (0xC2); //ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½3
     LCD_WriteData(0x22);
 delay_ms(50);	
 	LCD_WriteCmd (0xC5); //VCOM Control
@@ -2350,7 +2347,7 @@ delay_ms(50);
 	LCD_WriteCmd(0x3A);
 	LCD_WriteData(0x55);
 delay_ms(50);
-	LCD_WriteCmd (0x11); //¹Ø±ÕË¯ÃßÄ£Ê½
+	LCD_WriteCmd (0x11); //ï¿½Ø±ï¿½Ë¯ï¿½ï¿½Ä£Ê½
 delay_ms(50);
 	LCD_WriteCmd (0x29); //Display ON
 delay_ms(50);
@@ -2490,7 +2487,7 @@ delay_ms(50);
 
 	LCD_WriteCmd(0xB6);
 	LCD_WriteData(0x00);
-	LCD_WriteData(0x22);//0 GS SS SM ISC[3:0];ÆäÖÐGS SS¿ØÖÆÏÔÊ¾·½Ïò£¬Í¬Ê±ÐÞ¸ÄR36
+	LCD_WriteData(0x22);//0 GS SS SM ISC[3:0];ï¿½ï¿½ï¿½ï¿½GS SSï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Í¬Ê±ï¿½Þ¸ï¿½R36
 	LCD_WriteData(0x3B);
 
 	LCD_WriteCmd(0xD0);
@@ -2594,9 +2591,9 @@ delay_ms(50);
 #ifdef TFTLCD_SSD1963
 #if 0
 	LCD_WriteCmd(0xE2);		//Set PLL with OSC = 10MHz (hardware),	Multiplier N = 35, 250MHz < VCO < 800MHz = OSC*(N+1), VCO = 360MHz
-	LCD_WriteData(0x23);		//²ÎÊý1 
-	LCD_WriteData(0x02);		//²ÎÊý2 Divider M = 2, PLL = 360/(M+1) = 120MHz
-	LCD_WriteData(0x04);		//²ÎÊý3 Validate M and N values   
+	LCD_WriteData(0x23);		//ï¿½ï¿½ï¿½ï¿½1 
+	LCD_WriteData(0x02);		//ï¿½ï¿½ï¿½ï¿½2 Divider M = 2, PLL = 360/(M+1) = 120MHz
+	LCD_WriteData(0x04);		//ï¿½ï¿½ï¿½ï¿½3 Validate M and N values   
 	delay_us(100);
 	LCD_WriteCmd(0xE0);		// Start PLL command
 	LCD_WriteData(0x01);		// enable PLL
@@ -2604,25 +2601,25 @@ delay_ms(50);
 	LCD_WriteCmd(0xE0);		// Start PLL command again
 	LCD_WriteData(0x03);		// now, use PLL output as system clock	
 	delay_ms(12);  
-	LCD_WriteCmd(0x01);		//Èí¸´Î»
+	LCD_WriteCmd(0x01);		//ï¿½ï¿½Î»
 	delay_ms(10);
 	
-	LCD_WriteCmd(0x21);		//ÉèÖÃÑÕÉ«È¡·´	
+	LCD_WriteCmd(0x21);		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«È¡ï¿½ï¿½	
 	
-	LCD_WriteCmd(0xE6);		//ÉèÖÃÏñËØÆµÂÊ
+	LCD_WriteCmd(0xE6);		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½
 	LCD_WriteData(0x03);
 	LCD_WriteData(0xFF);
 	LCD_WriteData(0xFF);
 	
-	LCD_WriteCmd(0xB0);		//ÉèÖÃLCDÄ£Ê½
+	LCD_WriteCmd(0xB0);		//ï¿½ï¿½ï¿½ï¿½LCDÄ£Ê½
 	LCD_WriteData(0x20);		//24Î»Ä£Ê½
 	LCD_WriteData(0x00);		//TFT Ä£Ê½ 
 
-	LCD_WriteData((SSD_HOR_RESOLUTION-1)>>8);//ÉèÖÃLCDË®Æ½ÏñËØ
+	LCD_WriteData((SSD_HOR_RESOLUTION-1)>>8);//ï¿½ï¿½ï¿½ï¿½LCDË®Æ½ï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(SSD_HOR_RESOLUTION-1);		 
-	LCD_WriteData((SSD_VER_RESOLUTION-1)>>8);//ÉèÖÃLCD´¹Ö±ÏñËØ
+	LCD_WriteData((SSD_VER_RESOLUTION-1)>>8);//ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½Ö±ï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(SSD_VER_RESOLUTION-1);		 
-	LCD_WriteData(0x00);		//RGBÐòÁÐ 
+	LCD_WriteData(0x00);		//RGBï¿½ï¿½ï¿½ï¿½ 
 	
 	LCD_WriteCmd(0xB4);		//Set horizontal period
 	LCD_WriteData((SSD_HT-1)>>8);
@@ -2642,32 +2639,32 @@ delay_ms(50);
 	LCD_WriteData(0x00);
 	LCD_WriteData(0x00);
 	
-	LCD_WriteCmd(0xF0);	//ÉèÖÃSSD1963ÓëCPU½Ó¿ÚÎª16bit  
+	LCD_WriteCmd(0xF0);	//ï¿½ï¿½ï¿½ï¿½SSD1963ï¿½ï¿½CPUï¿½Ó¿ï¿½Îª16bit  
 	LCD_WriteData(0x03);	//16-bit(565 format) data for 16bpp 
 
-	LCD_WriteCmd(0x29);	//¿ªÆôÏÔÊ¾
-	//ÉèÖÃPWMÊä³ö  ±³¹âÍ¨¹ýÕ¼¿Õ±È¿Éµ÷ 
-	LCD_WriteCmd(0xD0);	//ÉèÖÃ×Ô¶¯°×Æ½ºâDBC
+	LCD_WriteCmd(0x29);	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾
+	//ï¿½ï¿½ï¿½ï¿½PWMï¿½ï¿½ï¿½  ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½Õ¼ï¿½Õ±È¿Éµï¿½ 
+	LCD_WriteCmd(0xD0);	//ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½Æ½ï¿½ï¿½DBC
 	LCD_WriteData(0x00);	//disable
 
-	LCD_WriteCmd(0xBE);	//ÅäÖÃPWMÊä³ö
-	LCD_WriteData(0x05);	//1ÉèÖÃPWMÆµÂÊ
-	LCD_WriteData(0xFF);	//2ÉèÖÃPWMÕ¼¿Õ±È
-	LCD_WriteData(0x01);	//3ÉèÖÃC
-	LCD_WriteData(0xFF);	//4ÉèÖÃD
-	LCD_WriteData(0x00);	//5ÉèÖÃE 
+	LCD_WriteCmd(0xBE);	//ï¿½ï¿½ï¿½ï¿½PWMï¿½ï¿½ï¿½
+	LCD_WriteData(0x05);	//1ï¿½ï¿½ï¿½ï¿½PWMÆµï¿½ï¿½
+	LCD_WriteData(0xFF);	//2ï¿½ï¿½ï¿½ï¿½PWMÕ¼ï¿½Õ±ï¿½
+	LCD_WriteData(0x01);	//3ï¿½ï¿½ï¿½ï¿½C
+	LCD_WriteData(0xFF);	//4ï¿½ï¿½ï¿½ï¿½D
+	LCD_WriteData(0x00);	//5ï¿½ï¿½ï¿½ï¿½E 
 	
-	LCD_WriteCmd(0xB8);	//ÉèÖÃGPIOÅäÖÃ
-	LCD_WriteData(0x0F);	//4¸öIO¿ÚÉèÖÃ³ÉÊä³ö
-	LCD_WriteData(0x01);	//GPIOÊ¹ÓÃÕý³£µÄIO¹¦ÄÜ 
+	LCD_WriteCmd(0xB8);	//ï¿½ï¿½ï¿½ï¿½GPIOï¿½ï¿½ï¿½ï¿½
+	LCD_WriteData(0x0F);	//4ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ï¿½Ã³ï¿½ï¿½ï¿½ï¿½
+	LCD_WriteData(0x01);	//GPIOÊ¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ 
 	LCD_WriteCmd(0xBA);
-	LCD_WriteData(0X01);	//GPIO[1:0]=01,¿ØÖÆLCD·½Ïò
+	LCD_WriteData(0X01);	//GPIO[1:0]=01,ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½ï¿½ï¿½
 #endif
 #if 1
 	LCD_WriteCmd(0xE2);		//Set PLL with OSC = 10MHz (hardware),	Multiplier N = 35, 250MHz < VCO < 800MHz = OSC*(N+1), VCO = 360MHz
-	LCD_WriteData(0x2C);		//²ÎÊý1 0x23--
-	LCD_WriteData(0x02);		//²ÎÊý2 Divider M = 2, PLL = 360/(M+1) = 120MHz
-	LCD_WriteData(0x04);		//²ÎÊý3 Validate M and N values   
+	LCD_WriteData(0x2C);		//ï¿½ï¿½ï¿½ï¿½1 0x23--
+	LCD_WriteData(0x02);		//ï¿½ï¿½ï¿½ï¿½2 Divider M = 2, PLL = 360/(M+1) = 120MHz
+	LCD_WriteData(0x04);		//ï¿½ï¿½ï¿½ï¿½3 Validate M and N values   
 	delay_us(100);
 	LCD_WriteCmd(0xE0);		// Start PLL command
 	LCD_WriteData(0x01);		// enable PLL
@@ -2675,25 +2672,25 @@ delay_ms(50);
 	LCD_WriteCmd(0xE0);		// Start PLL command again
 	LCD_WriteData(0x03);		// now, use PLL output as system clock	
 	delay_ms(12);  
-	LCD_WriteCmd(0x01);		//Èí¸´Î»
+	LCD_WriteCmd(0x01);		//ï¿½ï¿½Î»
 	delay_ms(10);
 	
-//	LCD_WriteCmd(0x21);		//ÉèÖÃÑÕÉ«È¡·´	
+//	LCD_WriteCmd(0x21);		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«È¡ï¿½ï¿½	
 	
-	LCD_WriteCmd(0xE6);		//ÉèÖÃÏñËØÆµÂÊ
+	LCD_WriteCmd(0xE6);		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½
 	LCD_WriteData(0x03);
 	LCD_WriteData(0xFF);
 	LCD_WriteData(0xFF);
 	
-	LCD_WriteCmd(0xB0);		//ÉèÖÃLCDÄ£Ê½
+	LCD_WriteCmd(0xB0);		//ï¿½ï¿½ï¿½ï¿½LCDÄ£Ê½
 	LCD_WriteData(0x20);		//24Î»Ä£Ê½
 	LCD_WriteData(0x00);		//TFT Ä£Ê½ 
 
-	LCD_WriteData((SSD_HOR_RESOLUTION-1)>>8);//ÉèÖÃLCDË®Æ½ÏñËØ
+	LCD_WriteData((SSD_HOR_RESOLUTION-1)>>8);//ï¿½ï¿½ï¿½ï¿½LCDË®Æ½ï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(SSD_HOR_RESOLUTION-1);		 
-	LCD_WriteData((SSD_VER_RESOLUTION-1)>>8);//ÉèÖÃLCD´¹Ö±ÏñËØ
+	LCD_WriteData((SSD_VER_RESOLUTION-1)>>8);//ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½Ö±ï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(SSD_VER_RESOLUTION-1);		 
-	LCD_WriteData(0x00);		//RGBÐòÁÐ 
+	LCD_WriteData(0x00);		//RGBï¿½ï¿½ï¿½ï¿½ 
 	
 	LCD_WriteCmd(0xB4);		//Set horizontal period
 	LCD_WriteData((SSD_HT-1)>>8);
@@ -2713,35 +2710,35 @@ delay_ms(50);
 	LCD_WriteData(0x00);
 	LCD_WriteData(0x00);
 	
-	LCD_WriteCmd(0xF0);	//ÉèÖÃSSD1963ÓëCPU½Ó¿ÚÎª16bit  
+	LCD_WriteCmd(0xF0);	//ï¿½ï¿½ï¿½ï¿½SSD1963ï¿½ï¿½CPUï¿½Ó¿ï¿½Îª16bit  
 	LCD_WriteData(0x03);	//16-bit(565 format) data for 16bpp 
 
-	LCD_WriteCmd(0x29);	//¿ªÆôÏÔÊ¾
-	//ÉèÖÃPWMÊä³ö  ±³¹âÍ¨¹ýÕ¼¿Õ±È¿Éµ÷ 
-	LCD_WriteCmd(0xD0);	//ÉèÖÃ×Ô¶¯°×Æ½ºâDBC
+	LCD_WriteCmd(0x29);	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾
+	//ï¿½ï¿½ï¿½ï¿½PWMï¿½ï¿½ï¿½  ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½Õ¼ï¿½Õ±È¿Éµï¿½ 
+	LCD_WriteCmd(0xD0);	//ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½Æ½ï¿½ï¿½DBC
 	LCD_WriteData(0x0D);	//disable
 
-	LCD_WriteCmd(0xBE);	//ÅäÖÃPWMÊä³ö
-	LCD_WriteData(0x05);	//1ÉèÖÃPWMÆµÂÊ
-	LCD_WriteData(0xFF);	//2ÉèÖÃPWMÕ¼¿Õ±È
-	LCD_WriteData(0x01);	//3ÉèÖÃC
-	LCD_WriteData(0xFF);	//4ÉèÖÃD
-	LCD_WriteData(0x00);	//5ÉèÖÃE 
+	LCD_WriteCmd(0xBE);	//ï¿½ï¿½ï¿½ï¿½PWMï¿½ï¿½ï¿½
+	LCD_WriteData(0x05);	//1ï¿½ï¿½ï¿½ï¿½PWMÆµï¿½ï¿½
+	LCD_WriteData(0xFF);	//2ï¿½ï¿½ï¿½ï¿½PWMÕ¼ï¿½Õ±ï¿½
+	LCD_WriteData(0x01);	//3ï¿½ï¿½ï¿½ï¿½C
+	LCD_WriteData(0xFF);	//4ï¿½ï¿½ï¿½ï¿½D
+	LCD_WriteData(0x00);	//5ï¿½ï¿½ï¿½ï¿½E 
 	
-	LCD_WriteCmd(0xB8);	//ÉèÖÃGPIOÅäÖÃ
-	LCD_WriteData(0x0F);	//4¸öIO¿ÚÉèÖÃ³ÉÊä³ö
-	LCD_WriteData(0x01);	//GPIOÊ¹ÓÃÕý³£µÄIO¹¦ÄÜ 
+	LCD_WriteCmd(0xB8);	//ï¿½ï¿½ï¿½ï¿½GPIOï¿½ï¿½ï¿½ï¿½
+	LCD_WriteData(0x0F);	//4ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ï¿½Ã³ï¿½ï¿½ï¿½ï¿½
+	LCD_WriteData(0x01);	//GPIOÊ¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ 
 	LCD_WriteCmd(0xBA);
-	LCD_WriteData(0X01);	//GPIO[1:0]=01,¿ØÖÆLCD·½Ïò
+	LCD_WriteData(0X01);	//GPIO[1:0]=01,ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½ï¿½ï¿½
 	
 	LCD_WriteCmd(0xBC);	
-	LCD_WriteData(0X12);//ÁÁ¶ÈÖµ	
-	LCD_WriteData(0x17);//¶Ô±È¶ÈÖµ	
-	LCD_WriteData(0x2F);//±¥ºÍ¶ÈÖµ	
+	LCD_WriteData(0X12);//ï¿½ï¿½ï¿½ï¿½Öµ	
+	LCD_WriteData(0x17);//ï¿½Ô±È¶ï¿½Öµ	
+	LCD_WriteData(0x2F);//ï¿½ï¿½ï¿½Í¶ï¿½Öµ	
 	LCD_WriteData(0XF1);	
 	delay_ms(10);	 
 #endif
-	LCD_SSD_BackLightSet(100);//±³¹âÉèÖÃÎª×îÁÁ	
+	LCD_SSD_BackLightSet(100);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½	
 #endif
 
 #ifdef TFTLCD_NT35510
@@ -3202,7 +3199,7 @@ delay_ms(50);
 	LCD_WriteCmd(0xC903);	LCD_WriteData(0x0050);
 	LCD_WriteCmd(0xC904);	LCD_WriteData(0x0050);
 	*/
-	LCD_WriteCmd(0x3600);	LCD_WriteData(0x00C0);//µ÷ÕûÉ¨Ãè·½Ê½ºÍRGB  BGR
+	LCD_WriteCmd(0x3600);	LCD_WriteData(0x00C0);//ï¿½ï¿½ï¿½ï¿½É¨ï¿½è·½Ê½ï¿½ï¿½RGB  BGR
 	LCD_WriteCmd(0x3500);	LCD_WriteData(0x0000);
 	
 	LCD_WriteCmd(0x3A00);	LCD_WriteData(0x0005);	//70
@@ -3401,10 +3398,10 @@ delay_ms(50);
 	
 #ifdef TFTLCD_SSD1963N
 	LCD_WriteCmd(0xE2);  //Set PLL with OSC = 10MHz (hardware), Multiplier N = 35, 250MHz < VCO < 800MHz = OSC*(N+1), VCO = 360MHz
-	// LCD_WriteData(0x23);  //OSC = 10MHz (hardware),//²ÎÊý1 
-	LCD_WriteData(0x2C);  //OSC = 8MHz (hardware),///²ÎÊý1  
-	LCD_WriteData(0x02);  //²ÎÊý2 Divider M = 2, PLL = 360/(M+1) = 120MHz
-	//LCD_WriteData(0x54);  //²ÎÊý3 Validate M and N values
+	// LCD_WriteData(0x23);  //OSC = 10MHz (hardware),//ï¿½ï¿½ï¿½ï¿½1 
+	LCD_WriteData(0x2C);  //OSC = 8MHz (hardware),///ï¿½ï¿½ï¿½ï¿½1  
+	LCD_WriteData(0x02);  //ï¿½ï¿½ï¿½ï¿½2 Divider M = 2, PLL = 360/(M+1) = 120MHz
+	//LCD_WriteData(0x54);  //ï¿½ï¿½ï¿½ï¿½3 Validate M and N values
 	LCD_WriteData(0x04);
 
 	//LCD_WriteCmd(0xE3);
@@ -3419,7 +3416,7 @@ delay_ms(50);
 
 	//LCD_WriteCmd(0xE4);  // Start PLL command again
 
-	LCD_WriteCmd(0x01);  //Èí¸´Î»
+	LCD_WriteCmd(0x01);  //ï¿½ï¿½Î»
 	delay_ms(10);
 
 	//Set LSHIFT freq, i.e. the DCLK with PLL freq 120MHz set previously
@@ -3440,11 +3437,11 @@ delay_ms(50);
 	//LCD_WriteData(0x80);    // set TTL mode
 	LCD_WriteData(0x20);//0x10    // set 18-bit for 7" panel TY700TFT800480
 	LCD_WriteData(0x00);    // set TTL mode
-	LCD_WriteData((SSD_HOR_RESOLUTION-1)>>8);//ÉèÖÃLCDË®Æ½ÏñËØ
+	LCD_WriteData((SSD_HOR_RESOLUTION-1)>>8);//ï¿½ï¿½ï¿½ï¿½LCDË®Æ½ï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(SSD_HOR_RESOLUTION-1);		 
-	LCD_WriteData((SSD_VER_RESOLUTION-1)>>8);//ÉèÖÃLCD´¹Ö±ÏñËØ
+	LCD_WriteData((SSD_VER_RESOLUTION-1)>>8);//ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½Ö±ï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(SSD_VER_RESOLUTION-1);		 
-	LCD_WriteData(0x00);		//RGBÐòÁÐ
+	LCD_WriteData(0x00);		//RGBï¿½ï¿½ï¿½ï¿½
 	
 	//LCD_WriteCmd(0xB1);
 
@@ -3471,12 +3468,12 @@ delay_ms(50);
 	LCD_WriteData(SSD_FPS>>8);  //Set FPS
 	LCD_WriteData(SSD_FPS);
 
-	LCD_WriteCmd(0xB8); //ÉèÖÃGPIOÅäÖÃ
-	LCD_WriteData(0x0F); //GPIO3=output, GPIO[2:0]=output//GPIO is controlled by host; 4¸öIOÉèÖÃ³ÉÊä³ö
-	LCD_WriteData(0x01); //GPIO0 Ê¹ÓÃÕý³£µÄIO¹¦ÄÜ 
+	LCD_WriteCmd(0xB8); //ï¿½ï¿½ï¿½ï¿½GPIOï¿½ï¿½ï¿½ï¿½
+	LCD_WriteData(0x0F); //GPIO3=output, GPIO[2:0]=output//GPIO is controlled by host; 4ï¿½ï¿½IOï¿½ï¿½ï¿½Ã³ï¿½ï¿½ï¿½ï¿½
+	LCD_WriteData(0x01); //GPIO0 Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ 
 	//LCD_WriteCmd(0xB7);
 
-	LCD_WriteCmd(0xBA); //ÉèÖÃGPIOÅäÖÃ
+	LCD_WriteCmd(0xBA); //ï¿½ï¿½ï¿½ï¿½GPIOï¿½ï¿½ï¿½ï¿½
 	LCD_WriteData(0x0001); //GPIO[3:0] out 1
 
 	LCD_WriteCmd(0x0036); //rotation
@@ -3484,18 +3481,18 @@ delay_ms(50);
 	//LCD_WriteCmd(0x3A); //Set pixel format, i.e. the bpp
 	//LCD_WriteData(0x55);  //set 16bpp
 
-	LCD_WriteCmd(0xF0); //ÉèÖÃSSD1963Í¬CPU½Ó¿ÚÎª16bit Set pixel data interface 
+	LCD_WriteCmd(0xF0); //ï¿½ï¿½ï¿½ï¿½SSD1963Í¬CPUï¿½Ó¿ï¿½Îª16bit Set pixel data interface 
 	LCD_WriteData(0x03); //16-bit(565 format) data for 16bpp PIC32MX only
 
 	//LCD_WriteCmd(0xF1);
 
-	LCD_WriteCmd(0x21); //½øÈëÍ¼ÐÎÑÕÉ«·­×ªÄ£Ê½
+	LCD_WriteCmd(0x21); //ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½É«ï¿½ï¿½×ªÄ£Ê½
 
-	LCD_WriteCmd(0xBC);//ÖØÒª
-	LCD_WriteData(0X80);//ÁÁ¶ÈÖµ
-	LCD_WriteData(0X80);//¶Ô±È¶ÈÖµ
-	LCD_WriteData(0X80);//±¥ºÍ¶ÈÖµ
-	LCD_WriteData(0x01);//´¦Àí»úÔÊÐí
+	LCD_WriteCmd(0xBC);//ï¿½ï¿½Òª
+	LCD_WriteData(0X80);//ï¿½ï¿½ï¿½ï¿½Öµ
+	LCD_WriteData(0X80);//ï¿½Ô±È¶ï¿½Öµ
+	LCD_WriteData(0X80);//ï¿½ï¿½ï¿½Í¶ï¿½Öµ
+	LCD_WriteData(0x01);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	delay_ms(10);
 	LCD_WriteCmd(0x29); // Turn on display; show the image on display
 
@@ -3527,7 +3524,7 @@ delay_ms(50);
 
 	LCD_WriteCmd(0xD0); //
 	LCD_WriteData(0x0D); //PLL(120M)/(256*Value)/256=120Hz
-	LCD_SSD_BackLightSet(100);//±³¹âÉèÖÃÎª×îÁÁ	
+	LCD_SSD_BackLightSet(100);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½	
 #endif
 		
 #ifdef TFTLCD_ILI9488
@@ -3596,7 +3593,7 @@ delay_ms(50);
 //	LCD_WriteData(0x02); //MCU RGB
 //	LCD_WriteData(0x02); //Source,Gate scan dieection
 	LCD_WriteData(0x00);
-	LCD_WriteData(0x22);//0 GS SS SM ISC[3:0];ÆäÖÐGS SS¿ØÖÆÏÔÊ¾·½Ïò£¬Í¬Ê±ÐÞ¸ÄR36
+	LCD_WriteData(0x22);//0 GS SS SM ISC[3:0];ï¿½ï¿½ï¿½ï¿½GS SSï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Í¬Ê±ï¿½Þ¸ï¿½R36
 	LCD_WriteData(0x3B);
 	
 	LCD_WriteCmd(0XE9);    // Set Image Function
@@ -3788,17 +3785,17 @@ delay_ms(50);
 	LCD_WriteCmd(0x29);
 #endif
 
-	LCD_Display_Dir(TFTLCD_DIR);		//0£ºÊúÆÁ  1£ººáÆÁ  Ä¬ÈÏÊúÆÁ
+	LCD_Display_Dir(TFTLCD_DIR);		//0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½  Ä¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	LCD_Clear(WHITE);
 }
 
-//ÇåÆÁº¯Êý
-//color:ÒªÇåÆÁµÄÌî³äÉ«
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//color:Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 void LCD_Clear(u16 color)
 {
 	uint16_t i, j ;
 
-	LCD_Set_Window(0, 0, tftlcd_data.width-1, tftlcd_data.height-1);	 //×÷ÓÃÇøÓò
+	LCD_Set_Window(0, 0, tftlcd_data.width-1, tftlcd_data.height-1);	 //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   	for(i=0; i<tftlcd_data.width; i++)
 	{
 		for (j=0; j<tftlcd_data.height; j++)
@@ -3809,9 +3806,9 @@ void LCD_Clear(u16 color)
 }
 
 
-//ÔÚÖ¸¶¨ÇøÓòÄÚÌî³äµ¥¸öÑÕÉ«
-//(sx,sy),(ex,ey):Ìî³ä¾ØÐÎ¶Ô½Ç×ø±ê,ÇøÓò´óÐ¡Îª:(ex-sx+1)*(ey-sy+1)   
-//color:ÒªÌî³äµÄÑÕÉ«
+//ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½äµ¥ï¿½ï¿½ï¿½ï¿½É«
+//(sx,sy),(ex,ey):ï¿½ï¿½ï¿½ï¿½ï¿½Î¶Ô½ï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡Îª:(ex-sx+1)*(ey-sy+1)   
+//color:Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 void LCD_Fill(u16 xState,u16 yState,u16 xEnd,u16 yEnd,u16 color)
 {          
 	uint16_t temp;
@@ -3834,15 +3831,15 @@ void LCD_Fill(u16 xState,u16 yState,u16 xEnd,u16 yEnd,u16 color)
 	}	
 } 
 
-//ÔÚÖ¸¶¨ÇøÓòÄÚÌî³äÖ¸¶¨ÑÕÉ«¿é			 
-//(sx,sy),(ex,ey):Ìî³ä¾ØÐÎ¶Ô½Ç×ø±ê,ÇøÓò´óÐ¡Îª:(ex-sx+1)*(ey-sy+1)   
-//color:ÒªÌî³äµÄÑÕÉ«
+//ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½É«ï¿½ï¿½			 
+//(sx,sy),(ex,ey):ï¿½ï¿½ï¿½ï¿½ï¿½Î¶Ô½ï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡Îª:(ex-sx+1)*(ey-sy+1)   
+//color:Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 void LCD_Color_Fill(u16 sx,u16 sy,u16 ex,u16 ey,u16 *color)
 {  
 	u16 height,width;
 	u16 i,j;
-	width=ex-sx+1; 			//µÃµ½Ìî³äµÄ¿í¶È
-	height=ey-sy+1;			//¸ß¶È
+	width=ex-sx+1; 			//ï¿½Ãµï¿½ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½
+	height=ey-sy+1;			//ï¿½ß¶ï¿½
 	
 	for(i=0;i<height;i++)
 	{
@@ -3853,47 +3850,47 @@ void LCD_Color_Fill(u16 sx,u16 sy,u16 ex,u16 ey,u16 *color)
 		}
 	}		  
 }
-//»­µã
-//x,y:×ø±ê
-//FRONT_COLOR:´ËµãµÄÑÕÉ«
+//ï¿½ï¿½ï¿½ï¿½
+//x,y:ï¿½ï¿½ï¿½ï¿½
+//FRONT_COLOR:ï¿½Ëµï¿½ï¿½ï¿½ï¿½É«
 void LCD_DrawPoint(u16 x,u16 y)
 {
-	LCD_Set_Window(x, y, x, y);  //ÉèÖÃµãµÄÎ»ÖÃ
+	LCD_Set_Window(x, y, x, y);  //ï¿½ï¿½ï¿½Ãµï¿½ï¿½Î»ï¿½ï¿½
 	LCD_WriteData_Color(FRONT_COLOR);	
 }
 
-//¿ìËÙ»­µã
-//x,y:×ø±ê
-//color:ÑÕÉ«
+//ï¿½ï¿½ï¿½Ù»ï¿½ï¿½ï¿½
+//x,y:ï¿½ï¿½ï¿½ï¿½
+//color:ï¿½ï¿½É«
 void LCD_DrawFRONT_COLOR(u16 x,u16 y,u16 color)
 {	   
 	LCD_Set_Window(x, y, x, y);
 	LCD_WriteData_Color(color);	
 } 
 
-//»­Ïß
-//x1,y1:Æðµã×ø±ê
-//x2,y2:ÖÕµã×ø±ê  
+//ï¿½ï¿½ï¿½ï¿½
+//x1,y1:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//x2,y2:ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½  
 void LCD_DrawLine(u16 x1, u16 y1, u16 x2, u16 y2)
 {
 	u16 t; 
 	int xerr=0,yerr=0,delta_x,delta_y,distance; 
 	int incx,incy,uRow,uCol; 
-	delta_x=x2-x1; //¼ÆËã×ø±êÔöÁ¿ 
+	delta_x=x2-x1; //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	delta_y=y2-y1; 
 	uRow=x1; 
 	uCol=y1; 
-	if(delta_x>0)incx=1; //ÉèÖÃµ¥²½·½Ïò 
-	else if(delta_x==0)incx=0;//´¹Ö±Ïß 
+	if(delta_x>0)incx=1; //ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
+	else if(delta_x==0)incx=0;//ï¿½ï¿½Ö±ï¿½ï¿½ 
 	else {incx=-1;delta_x=-delta_x;} 
 	if(delta_y>0)incy=1; 
-	else if(delta_y==0)incy=0;//Ë®Æ½Ïß 
+	else if(delta_y==0)incy=0;//Ë®Æ½ï¿½ï¿½ 
 	else{incy=-1;delta_y=-delta_y;} 
-	if( delta_x>delta_y)distance=delta_x; //Ñ¡È¡»ù±¾ÔöÁ¿×ø±êÖá 
+	if( delta_x>delta_y)distance=delta_x; //Ñ¡È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	else distance=delta_y; 
-	for(t=0;t<=distance+1;t++ )//»­ÏßÊä³ö 
+	for(t=0;t<=distance+1;t++ )//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	{  
-		LCD_DrawPoint(uRow,uCol);//»­µã 
+		LCD_DrawPoint(uRow,uCol);//ï¿½ï¿½ï¿½ï¿½ 
 		xerr+=delta_x ; 
 		yerr+=delta_y ; 
 		if(xerr>distance) 
@@ -3914,21 +3911,21 @@ void LCD_DrawLine_Color(u16 x1, u16 y1, u16 x2, u16 y2,u16 color)
 	u16 t; 
 	int xerr=0,yerr=0,delta_x,delta_y,distance; 
 	int incx,incy,uRow,uCol; 
-	delta_x=x2-x1; //¼ÆËã×ø±êÔöÁ¿ 
+	delta_x=x2-x1; //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	delta_y=y2-y1; 
 	uRow=x1; 
 	uCol=y1; 
-	if(delta_x>0)incx=1; //ÉèÖÃµ¥²½·½Ïò 
-	else if(delta_x==0)incx=0;//´¹Ö±Ïß 
+	if(delta_x>0)incx=1; //ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
+	else if(delta_x==0)incx=0;//ï¿½ï¿½Ö±ï¿½ï¿½ 
 	else {incx=-1;delta_x=-delta_x;} 
 	if(delta_y>0)incy=1; 
-	else if(delta_y==0)incy=0;//Ë®Æ½Ïß 
+	else if(delta_y==0)incy=0;//Ë®Æ½ï¿½ï¿½ 
 	else{incy=-1;delta_y=-delta_y;} 
-	if( delta_x>delta_y)distance=delta_x; //Ñ¡È¡»ù±¾ÔöÁ¿×ø±êÖá 
+	if( delta_x>delta_y)distance=delta_x; //Ñ¡È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	else distance=delta_y; 
-	for(t=0;t<=distance+1;t++ )//»­ÏßÊä³ö 
+	for(t=0;t<=distance+1;t++ )//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
 	{  
-		LCD_DrawFRONT_COLOR(uRow,uCol,color);//»­µã 
+		LCD_DrawFRONT_COLOR(uRow,uCol,color);//ï¿½ï¿½ï¿½ï¿½ 
 		xerr+=delta_x ; 
 		yerr+=delta_y ; 
 		if(xerr>distance) 
@@ -3945,29 +3942,29 @@ void LCD_DrawLine_Color(u16 x1, u16 y1, u16 x2, u16 y2,u16 color)
 } 
 
 
-// »­Ò»¸öÊ®×ÖµÄ±ê¼Ç
-// x£º±ê¼ÇµÄX×ø±ê
-// y£º±ê¼ÇµÄY×ø±ê
-// color£º±ê¼ÇµÄÑÕÉ«
+// ï¿½ï¿½Ò»ï¿½ï¿½Ê®ï¿½ÖµÄ±ï¿½ï¿½
+// xï¿½ï¿½ï¿½ï¿½Çµï¿½Xï¿½ï¿½ï¿½ï¿½
+// yï¿½ï¿½ï¿½ï¿½Çµï¿½Yï¿½ï¿½ï¿½ï¿½
+// colorï¿½ï¿½ï¿½ï¿½Çµï¿½ï¿½ï¿½É«
 void LCD_DrowSign(uint16_t x, uint16_t y, uint16_t color)
 {
     uint8_t i;
 
-    /* »­µã */
+    /* ï¿½ï¿½ï¿½ï¿½ */
     LCD_Set_Window(x-1, y-1, x+1, y+1);
     for(i=0; i<9; i++)
     {
 		LCD_WriteData_Color(color);   
     }
 
-    /* »­Êú */
+    /* ï¿½ï¿½ï¿½ï¿½ */
     LCD_Set_Window(x-4, y, x+4, y);
     for(i=0; i<9; i++)
     {
 		LCD_WriteData_Color(color); 
     }
 
-    /* »­ºá */
+    /* ï¿½ï¿½ï¿½ï¿½ */
     LCD_Set_Window(x, y-4, x, y+4);
     for(i=0; i<9; i++)
     {
@@ -3975,8 +3972,8 @@ void LCD_DrowSign(uint16_t x, uint16_t y, uint16_t color)
     }
 }
 
-//»­¾ØÐÎ	  
-//(x1,y1),(x2,y2):¾ØÐÎµÄ¶Ô½Ç×ø±ê
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	  
+//(x1,y1),(x2,y2):ï¿½ï¿½ï¿½ÎµÄ¶Ô½ï¿½ï¿½ï¿½ï¿½ï¿½
 void LCD_DrawRectangle(u16 x1, u16 y1, u16 x2, u16 y2)
 {
 	LCD_DrawLine(x1,y1,x2,y1);
@@ -3984,15 +3981,15 @@ void LCD_DrawRectangle(u16 x1, u16 y1, u16 x2, u16 y2)
 	LCD_DrawLine(x1,y2,x2,y2);
 	LCD_DrawLine(x2,y1,x2,y2);
 }
-//ÔÚÖ¸¶¨Î»ÖÃ»­Ò»¸öÖ¸¶¨´óÐ¡µÄÔ²
-//(x,y):ÖÐÐÄµã
-//r    :°ë¾¶
+//ï¿½ï¿½Ö¸ï¿½ï¿½Î»ï¿½Ã»ï¿½Ò»ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½Ð¡ï¿½ï¿½Ô²
+//(x,y):ï¿½ï¿½ï¿½Äµï¿½
+//r    :ï¿½ë¾¶
 void LCD_Draw_Circle(u16 x0,u16 y0,u8 r)
 {
 	int a,b;
 	int di;
 	a=0;b=r;	  
-	di=3-(r<<1);             //ÅÐ¶ÏÏÂ¸öµãÎ»ÖÃµÄ±êÖ¾
+	di=3-(r<<1);             //ï¿½Ð¶ï¿½ï¿½Â¸ï¿½ï¿½ï¿½Î»ï¿½ÃµÄ±ï¿½Ö¾
 	while(a<=b)
 	{
 		LCD_DrawPoint(x0+a,y0-b);             //5
@@ -4004,7 +4001,7 @@ void LCD_Draw_Circle(u16 x0,u16 y0,u8 r)
 		LCD_DrawPoint(x0-a,y0-b);             //2             
   		LCD_DrawPoint(x0-b,y0-a);             //7     	         
 		a++;
-		//Ê¹ÓÃBresenhamËã·¨»­Ô²     
+		//Ê¹ï¿½ï¿½Bresenhamï¿½ã·¨ï¿½ï¿½Ô²     
 		if(di<0)di +=4*a+6;	  
 		else
 		{
@@ -4016,54 +4013,54 @@ void LCD_Draw_Circle(u16 x0,u16 y0,u8 r)
 
 
 
-//ÔÚÖ¸¶¨Î»ÖÃÏÔÊ¾Ò»¸ö×Ö·û
-//x,y:ÆðÊ¼×ø±ê
-//num:ÒªÏÔÊ¾µÄ×Ö·û:" "--->"~"
-//size:×ÖÌå´óÐ¡ 12/16/24
-//mode:µþ¼Ó·½Ê½(1)»¹ÊÇ·Çµþ¼Ó·½Ê½(0)
+//ï¿½ï¿½Ö¸ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½Ê¾Ò»ï¿½ï¿½ï¿½Ö·ï¿½
+//x,y:ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½
+//num:Òªï¿½ï¿½Ê¾ï¿½ï¿½ï¿½Ö·ï¿½:" "--->"~"
+//size:ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡ 12/16/24
+//mode:ï¿½ï¿½ï¿½Ó·ï¿½Ê½(1)ï¿½ï¿½ï¿½Ç·Çµï¿½ï¿½Ó·ï¿½Ê½(0)
 void LCD_ShowChar(u16 x,u16 y,u8 num,u8 size,u8 mode)
 {  							  
     u8 temp,t1,t;
 	u16 y0=y;
-	u8 csize=(size/8+((size%8)?1:0))*(size/2);		//µÃµ½×ÖÌåÒ»¸ö×Ö·û¶ÔÓ¦µãÕó¼¯ËùÕ¼µÄ×Ö½ÚÊý	
- 	num=num-' ';//µÃµ½Æ«ÒÆºóµÄÖµ£¨ASCII×Ö¿âÊÇ´Ó¿Õ¸ñ¿ªÊ¼È¡Ä££¬ËùÒÔ-' '¾ÍÊÇ¶ÔÓ¦×Ö·ûµÄ×Ö¿â£©
+	u8 csize=(size/8+((size%8)?1:0))*(size/2);		//ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½Ö½ï¿½ï¿½ï¿½	
+ 	num=num-' ';//ï¿½Ãµï¿½Æ«ï¿½Æºï¿½ï¿½Öµï¿½ï¿½ASCIIï¿½Ö¿ï¿½ï¿½Ç´Ó¿Õ¸ï¿½Ê¼È¡Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-' 'ï¿½ï¿½ï¿½Ç¶ï¿½Ó¦ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ö¿â£©
 	for(t=0;t<csize;t++)
 	{   
-		if(size==12)temp=ascii_1206[num][t]; 	 	//µ÷ÓÃ1206×ÖÌå
-		else if(size==16)temp=ascii_1608[num][t];	//µ÷ÓÃ1608×ÖÌå
-		else if(size==24)temp=ascii_2412[num][t];	//µ÷ÓÃ2412×ÖÌå
-		else return;								//Ã»ÓÐµÄ×Ö¿â
+		if(size==12)temp=ascii_1206[num][t]; 	 	//ï¿½ï¿½ï¿½ï¿½1206ï¿½ï¿½ï¿½ï¿½
+		else if(size==16)temp=ascii_1608[num][t];	//ï¿½ï¿½ï¿½ï¿½1608ï¿½ï¿½ï¿½ï¿½
+		else if(size==24)temp=ascii_2412[num][t];	//ï¿½ï¿½ï¿½ï¿½2412ï¿½ï¿½ï¿½ï¿½
+		else return;								//Ã»ï¿½Ðµï¿½ï¿½Ö¿ï¿½
 		for(t1=0;t1<8;t1++)
 		{			    
 			if(temp&0x80)LCD_DrawFRONT_COLOR(x,y,FRONT_COLOR);
 			else if(mode==0)LCD_DrawFRONT_COLOR(x,y,BACK_COLOR);
 			temp<<=1;
 			y++;
-			if(y>=tftlcd_data.height)return;		//³¬ÇøÓòÁË
+			if(y>=tftlcd_data.height)return;		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			if((y-y0)==size)
 			{
 				y=y0;
 				x++;
-				if(x>=tftlcd_data.width)return;	//³¬ÇøÓòÁË
+				if(x>=tftlcd_data.width)return;	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 				break;
 			}
 		}  	 
 	}  	    	   	 	  
 }   
-//m^nº¯Êý
-//·µ»ØÖµ:m^n´Î·½.
+//m^nï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½Öµ:m^nï¿½Î·ï¿½.
 u32 LCD_Pow(u8 m,u8 n)
 {
 	u32 result=1;	 
 	while(n--)result*=m;    
 	return result;
 }			 
-//ÏÔÊ¾Êý×Ö,¸ßÎ»Îª0,Ôò²»ÏÔÊ¾
-//x,y :Æðµã×ø±ê	 
-//len :Êý×ÖµÄÎ»Êý
-//size:×ÖÌå´óÐ¡
-//color:ÑÕÉ« 
-//num:ÊýÖµ(0~4294967295);	 
+//ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½Î»Îª0,ï¿½ï¿½ï¿½ï¿½Ê¾
+//x,y :ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	 
+//len :ï¿½ï¿½ï¿½Öµï¿½Î»ï¿½ï¿½
+//size:ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡
+//color:ï¿½ï¿½É« 
+//num:ï¿½ï¿½Öµ(0~4294967295);	 
 void LCD_ShowNum(u16 x,u16 y,u32 num,u8 len,u8 size)
 {         	
 	u8 t,temp;
@@ -4084,15 +4081,15 @@ void LCD_ShowNum(u16 x,u16 y,u32 num,u8 len,u8 size)
 	}
 } 
 
-//ÏÔÊ¾Êý×Ö,¸ßÎ»Îª0,»¹ÊÇÏÔÊ¾
-//x,y:Æðµã×ø±ê
-//num:ÊýÖµ(0~999999999);	 
-//len:³¤¶È(¼´ÒªÏÔÊ¾µÄÎ»Êý)
-//size:×ÖÌå´óÐ¡
+//ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½Î»Îª0,ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾
+//x,y:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//num:ï¿½ï¿½Öµ(0~999999999);	 
+//len:ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½Òªï¿½ï¿½Ê¾ï¿½ï¿½Î»ï¿½ï¿½)
+//size:ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡
 //mode:
-//[7]:0,²»Ìî³ä;1,Ìî³ä0.
-//[6:1]:±£Áô
-//[0]:0,·Çµþ¼ÓÏÔÊ¾;1,µþ¼ÓÏÔÊ¾.
+//[7]:0,ï¿½ï¿½ï¿½ï¿½ï¿½;1,ï¿½ï¿½ï¿½0.
+//[6:1]:ï¿½ï¿½ï¿½ï¿½
+//[0]:0,ï¿½Çµï¿½ï¿½ï¿½ï¿½ï¿½Ê¾;1,ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾.
 void LCD_ShowxNum(u16 x,u16 y,u32 num,u8 len,u8 size,u8 mode)
 {  
 	u8 t,temp;
@@ -4113,20 +4110,20 @@ void LCD_ShowxNum(u16 x,u16 y,u32 num,u8 len,u8 size,u8 mode)
 	 	LCD_ShowChar(x+(size/2)*t,y,temp+'0',size,mode&0X01); 
 	}
 } 
-//ÏÔÊ¾×Ö·û´®
-//x,y:Æðµã×ø±ê
-//width,height:ÇøÓò´óÐ¡  
-//size:×ÖÌå´óÐ¡
-//*p:×Ö·û´®ÆðÊ¼µØÖ·		  
+//ï¿½ï¿½Ê¾ï¿½Ö·ï¿½ï¿½ï¿½
+//x,y:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//width,height:ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡  
+//size:ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡
+//*p:ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Ö·		  
 void LCD_ShowString(u16 x,u16 y,u16 width,u16 height,u8 size,u8 *p)
 {         
 	u8 x0=x;
 	width+=x;
 	height+=y;
-    while((*p<='~')&&(*p>=' '))//ÅÐ¶ÏÊÇ²»ÊÇ·Ç·¨×Ö·û!
+    while((*p<='~')&&(*p>=' '))//ï¿½Ð¶ï¿½ï¿½Ç²ï¿½ï¿½Ç·Ç·ï¿½ï¿½Ö·ï¿½!
     {       
         if(x>=width){x=x0;y+=size;}
-        if(y>=height)break;//ÍË³ö
+        if(y>=height)break;//ï¿½Ë³ï¿½
         LCD_ShowChar(x,y,*p,size,0);
         x+=size/2;
         p++;
@@ -4134,14 +4131,14 @@ void LCD_ShowString(u16 x,u16 y,u16 width,u16 height,u8 size,u8 *p)
 }
 
 /****************************************************************************
-*º¯ÊýÃû£ºLCD_ShowFontHZ
-*Êä  Èë£ºx£ººº×ÖÏÔÊ¾µÄX×ø±ê
-*      * y£ººº×ÖÏÔÊ¾µÄY×ø±ê
-*      * cn£ºÒªÏÔÊ¾µÄºº×Ö
-*      * wordColor£ºÎÄ×ÖµÄÑÕÉ«
-*      * backColor£º±³¾°ÑÕÉ«
-*Êä  ³ö£º
-*¹¦  ÄÜ£ºÐ´¶þºÅ¿¬Ìåºº×Ö
+*ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½LCD_ShowFontHZ
+*ï¿½ï¿½  ï¿½ë£ºxï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Xï¿½ï¿½ï¿½ï¿½
+*      * yï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Yï¿½ï¿½ï¿½ï¿½
+*      * cnï¿½ï¿½Òªï¿½ï¿½Ê¾ï¿½Äºï¿½ï¿½ï¿½
+*      * wordColorï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½É«
+*      * backColorï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
+*ï¿½ï¿½  ï¿½ï¿½ï¿½ï¿½
+*ï¿½ï¿½  ï¿½Ü£ï¿½Ð´ï¿½ï¿½ï¿½Å¿ï¿½ï¿½åººï¿½ï¿½
 ****************************************************************************/
 #if 0
 void LCD_ShowFontHZ(u16 x, u16 y, u8 *cn)	 
@@ -4152,12 +4149,12 @@ void LCD_ShowFontHZ(u16 x, u16 y, u8 *cn)
 	{
 		LCD_Set_Window(x, y, x+31, y+28);
 		for (wordNum=0; wordNum<20; wordNum++)
-		{	//wordNumÉ¨Ãè×Ö¿âµÄ×ÖÊý
+		{	//wordNumÉ¨ï¿½ï¿½ï¿½Ö¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			if ((CnChar32x29[wordNum].Index[0]==*cn)
 			     &&(CnChar32x29[wordNum].Index[1]==*(cn+1)))
 			{
 				for(i=0; i<116; i++) 
-				{	//MSKµÄÎ»Êý
+				{	//MSKï¿½ï¿½Î»ï¿½ï¿½
 					color=CnChar32x29[wordNum].Msk[i];
 					for(j=0;j<8;j++) 
 					{
@@ -4170,10 +4167,10 @@ void LCD_ShowFontHZ(u16 x, u16 y, u8 *cn)
 							LCD_WriteData_Color(BACK_COLOR); 
 						} 
 						color<<=1;
-					}//for(j=0;j<8;j++)½áÊø
+					}//for(j=0;j<8;j++)ï¿½ï¿½ï¿½ï¿½
 				}    
 			}
-		} //for (wordNum=0; wordNum<20; wordNum++)½áÊø 	
+		} //for (wordNum=0; wordNum<20; wordNum++)ï¿½ï¿½ï¿½ï¿½ 	
 		cn += 2;
 		x += 32;
 	}
@@ -4191,12 +4188,12 @@ void LCD_ShowFontHZ(u16 x, u16 y, u8 *cn)
 	while (*cn != '\0')
 	{
 		for (wordNum=0; wordNum<20; wordNum++)
-		{	//wordNumÉ¨Ãè×Ö¿âµÄ×ÖÊý
+		{	//wordNumÉ¨ï¿½ï¿½ï¿½Ö¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			if ((CnChar32x29[wordNum].Index[0]==*cn)
 			     &&(CnChar32x29[wordNum].Index[1]==*(cn+1)))
 			{
 				for(i=0; i<116; i++) 
-				{	//MSKµÄÎ»Êý
+				{	//MSKï¿½ï¿½Î»ï¿½ï¿½
 					color=CnChar32x29[wordNum].Msk[i];
 					for(j=0;j<8;j++) 
 					{
@@ -4219,11 +4216,11 @@ void LCD_ShowFontHZ(u16 x, u16 y, u8 *cn)
 								y=y0;
 							}
 						}
-					}//for(j=0;j<8;j++)½áÊø
+					}//for(j=0;j<8;j++)ï¿½ï¿½ï¿½ï¿½
 				}	
 			}
 			
-		} //for (wordNum=0; wordNum<20; wordNum++)½áÊø 	
+		} //for (wordNum=0; wordNum<20; wordNum++)ï¿½ï¿½ï¿½ï¿½ 	
 		cn += 2;
 		x += 32;
 		x0=x;
@@ -4238,18 +4235,18 @@ void LCD_ShowPicture(u16 x, u16 y, u16 wide, u16 high,u8 *pic)
 	long tmp=0,num=0;
 	LCD_Set_Window(x, y, x+wide-1, y+high-1);
 	num = wide * high*2 ;
-	//·½·¨1£ºÌá¸ßÏÔÊ¾ËÙ¶È£¬Ì«¿ì¿ÉÄÜµ¼ÖÂÍ¼ÏñÏÔÊ¾²»È«
+	//ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½Ù¶È£ï¿½Ì«ï¿½ï¿½ï¿½ï¿½Üµï¿½ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½È«
 //	do
 //	{  
 //		temp = pic[tmp + 1];
 //		temp = temp << 8;
 //		temp = temp | pic[tmp];
-//		LCD_WriteData_Color(temp);//ÖðµãÏÔÊ¾
+//		LCD_WriteData_Color(temp);//ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾
 //		tmp += 2;
 //	}
 //	while(tmp < num);
 	
-	//·½·¨2£º¿ÉÓÐÐ§Ïû³ýLCDÏÔÊ¾ËÙ¶È¹ý¿ìµ¼ÖÂÏÔÊ¾²»È«ÎÊÌâ
+	//ï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½LCDï¿½ï¿½Ê¾ï¿½Ù¶È¹ï¿½ï¿½ìµ¼ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½È«ï¿½ï¿½ï¿½ï¿½
 	for(i=0;i<high;i++)
 	{
 		for(j=0;j<wide;j++)
